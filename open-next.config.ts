@@ -1,5 +1,8 @@
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
 
-export default defineCloudflareConfig({
+const config = defineCloudflareConfig({
   // For R2 incremental caching later, see https://opennext.js.org/cloudflare/caching
 });
+config.buildCommand = "npm run build:next";
+
+export default config;
