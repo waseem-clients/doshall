@@ -1,0 +1,94 @@
+.ritual {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 1050px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  min-height: max(900px, 100svh);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--aqua) 28%, white), #edf3fa 70%);
+  color: var(--navy);
+  --inset: clamp(40px, 6.3vw, 112px);
+  --indent: 42px;
+}
+.ritual::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(150px, 22svh, 240px);
+  background: linear-gradient(transparent, color-mix(in srgb, var(--steel) 15%, transparent) 32%, var(--steel) 99%);
+  pointer-events: none;
+}
+.content {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  width: min(510px, calc(100% - 2 * var(--inset)));
+  margin: 64px 0 64px var(--inset);
+}
+.ritual h2, .ritual h3, .ritual p { margin: 0; }
+.ritual h2 { font: 400 64px/1.02 Italiana, Georgia, serif; }
+.ritual p { color: var(--slate); letter-spacing: .02em; }
+.content > p { margin-top: 8px; font-size: 18px; line-height: 1.5; }
+.steps { margin-top: 36px; }
+.shopLink {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border-radius: 40px;
+  background: var(--navy);
+  color: white;
+  font: 500 15px/1 Montserrat, sans-serif;
+  text-decoration: none;
+  transition: background .25s ease;
+}
+.shopLink:hover { background: var(--deep-blue); }
+.step { padding: 26px 0 25px; border-bottom: 1px solid #43697d30; }
+.step:last-child { border: 0; }
+.step button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 32px/1.1 Italiana, Georgia, serif;
+  border: 0;
+}
+.step button:focus-visible { outline: 2px solid var(--deep-blue); outline-offset: 5px; }
+.step span { width: var(--indent); color: var(--slate); text-align: left; font: 400 14px/1.45 Montserrat, sans-serif; }
+.panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s ease, opacity .35s ease; }
+.panel[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+.panel > div { min-height: 0; overflow: hidden; }
+.panel p { padding: 10px 0 0 var(--indent); font-size: 16px; line-height: 1.45; }
+.visual { position: relative; overflow: hidden; background: var(--mist); }
+.layer, .photo { position: absolute; inset: 0; }
+.layer { opacity: 0; transform: scale(1.06); transition: opacity .55s ease, transform .8s ease; }
+.layer[data-active="true"] { opacity: 1; transform: scale(1); }
+.photo { container-type: size; overflow: hidden; }
+/* Cover each frame with a single quadrant of the 2 x 2 campaign image. */
+.photo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(201cqw, 134cqh);
+  aspect-ratio: 2 / 3;
+  transform: translate(var(--x), var(--y));
+  background: var(--campaign, none) center / cover;
+}
+.nearby { --campaign: url("/doshell-ritual.webp"); }
+.mobile { display: none; }
+@media (max-width: 809px) {
+  .ritual::after { height: 86px; }
+  .ritual { display: block; min-height: 100svh; box-sizing: border-box; padding: 64px 20px; --indent: 52px; }
+  .content { width: 100%; margin: 0; }
+  .ritual h2 { font-size: clamp(40px, 12.8vw, 48px); line-height: 1.05; }
+  .content > p { font-size: 20px; line-height: 1.2; }
+  .visual { display: none; }
+  .mobile { display: block; position: relative; aspect-ratio: 1; margin-top: 10px; }
+  .step span { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel, .layer { transition: none; }
+}

@@ -1,0 +1,71 @@
+.faq, .footer {
+  position: relative;
+  z-index: 3;
+  font: 400 16px/1.45 Montserrat, sans-serif;
+  letter-spacing: normal;
+}
+.faq { background: linear-gradient(var(--mist), #edf3fa); color: var(--navy); scroll-margin-top: 86px; }
+.layout { display: grid; grid-template-columns: 44% 56%; width: min(1360px, 100% - 80px); margin: auto; padding: 120px 0; }
+.faq :is(h2,h3,p), .footer :is(h2,h3,p) { margin: 0; }
+.faq h2 { max-width: 420px; font: 400 64px/1 Italiana, serif; }
+.layout > div:first-child p { margin-top: 14px; font-size: 18px; }
+.faq p { color: var(--slate); }
+.row { border-bottom: 1px solid #234c6126; }
+.row button {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  width: 100%; padding: 28px 0; text-align: left; color: inherit; border: none;
+  background: transparent; font: 400 28px/1.2 Italiana, serif;
+}
+.row span { position: relative; width: 15px; height: 15px; flex: none; transition: transform .35s; }
+.row span::before, .row span::after { content: ""; position: absolute; inset: 0; margin: auto; height: 2px; background: currentColor; }
+.row span::after { transform: rotate(90deg); }
+.row [aria-expanded=true] span { transform: rotate(45deg); }
+.answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .38s ease, opacity .3s; }
+.answer[aria-hidden=false] { grid-template-rows: 1fr; opacity: 1; }
+.answer > div { overflow: hidden; }
+.answer p { max-width: min(520px, 94%); padding-bottom: 26px; }
+.row:has([aria-expanded=true]) button { padding-bottom: 14px; }
+.footer { background: linear-gradient(170deg, var(--deep-blue), var(--navy) 56%, color-mix(in srgb, var(--navy) 68%, black)); color: white; }
+.inner { width: min(1300px, 85%); margin: auto; padding: 68px 0 48px; }
+.columns { display: grid; grid-template-columns: 42% auto auto auto; justify-content: space-between; gap: 24px; }
+.news { scroll-margin-top: 130px; }
+.news h2 { font: 400 46px/1.08 Italiana, serif; }
+.news p { margin: 10px 0 24px; max-width: 415px; color: #ffffffcd; }
+.news form { display: flex; max-width: 362px; background: #ffffff0f; border-radius: 40px; box-shadow: inset 0 0 0 1px #ffffff55; }
+.news input { min-width: 0; flex: 1; background: transparent; color: white; border: none; padding: 0 0 0 20px; font: inherit; border-radius: 40px; }
+.footer .news input::placeholder { color: #ffffffad; }
+.news button { background: white; color: var(--navy); padding: 0 36px; height: 48px; border: none; border-radius: 40px; text-transform: uppercase; font: 500 14px Montserrat, sans-serif; letter-spacing: .09em; }
+.news [role=status]:not(:empty) { margin-top: 10px; font-size: 14px; }
+.columns nav { display: flex; flex-direction: column; align-items: start; gap: 12px; }
+.columns h3 { text-transform: uppercase; font-size: 12px; letter-spacing: .14em; font-weight: 500; color: var(--mist); }
+.columns nav button { color: inherit; background: transparent; border: 0; padding: 0; font: inherit; }
+.footer a { color: inherit; text-decoration: none; }
+.footer :focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.wordmark { display: block; margin: 48px auto 56px; }
+.wordmark svg { display: block; width: 100%; fill: currentColor; opacity: .92; }
+.wordmark text { font: 320px Italiana, serif; letter-spacing: -.044em; }
+.wordmark path { stroke: currentColor; stroke-width: 1; fill: none; }
+.bottom, .bottom div { display: flex; gap: 24px; justify-content: space-between; font-size: 14px; color: var(--mist); }
+@media (max-width: 1100px) {
+  .inner { width: calc(100% - 80px); }
+  .columns { font-size: 14px; }
+  .news button { padding: 0 20px; font-size: 13px; }
+  .faq h2 { font-size: 52px; max-width: 310px; }
+}
+@media (max-width: 809px) {
+  .layout, .inner { width: calc(100% - 40px); }
+  .layout { grid-template-columns: 100%; gap: 32px; padding: 72px 0; }
+  .faq h2 { font-size: 48px; }
+  .row button { padding: 25px 0; }
+  .inner { padding: 56px 0 40px; }
+  .columns { grid-template-columns: 1fr 1fr; gap: 38px 20px; }
+  .news { grid-column: 1/-1; font-size: 16px; }
+  .news h2 { font-size: 40px; }
+  .news form { max-width: 420px; }
+  .wordmark { margin: 38px 0; }
+  .bottom { flex-direction: column; gap: 16px; }
+  .bottom div { justify-content: start; gap: 16px; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer, .row span { transition: none; }
+}

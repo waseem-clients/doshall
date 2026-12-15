@@ -1,0 +1,64 @@
+@font-face { font-family: "Italiana"; src: url("/hydratea/QldNNTtLsx4E__B0XTmUY31Wx7Vv.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Montserrat"; src: url("/hydratea/montserrat-latin-400.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Montserrat"; src: url("/hydratea/montserrat-latin-700.woff2"); font-display: swap; font-style: normal; font-weight: 700 }
+@font-face { font-family: "Montserrat"; src: url("/hydratea/montserrat-latin-500.woff2"); font-display: swap; font-style: normal; font-weight: 500 }
+@font-face { font-family: "Montserrat"; src: url("/hydratea/montserrat-latin-300.woff2"); font-display: swap; font-style: normal; font-weight: 300 }
+body { margin: 0; background: var(--mist); font-family: Montserrat, sans-serif; }
+button { cursor: pointer; }
+.bag { z-index: 5; }
+.bag { position: fixed; top: 24px; right: 32px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff38; background: #234c61cc; color: white; }
+.bag span { position: absolute; right: -4px; top: -4px; border-radius: 50%; padding: 3px 6px; background: white; color: var(--navy); }
+.shop-fab { position: fixed; top: 24px; right: 32px; z-index: 5; height: 46px; padding: 0 20px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; border: 1px solid #ffffff38; background: #234c61cc; backdrop-filter: blur(8px); color: white; font: 500 14px/1 Montserrat, sans-serif; letter-spacing: .04em; text-decoration: none; transition: right .25s ease, background .2s ease; }
+.shop-fab:hover { background: var(--navy); }
+.shop-fab:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.shop-fab:has(~ .bag) { right: 90px; }
+dialog { margin: 0 0 0 auto; border: none; padding: 32px; height: 100dvh; max-height: none; box-sizing: border-box; width: min(420px, 100%); color: var(--navy); }
+dialog::backdrop { background: #234c6177; }
+dialog h2 { font: 42px Italiana, serif; }
+dialog form { float: right; }
+dialog button { background: transparent; border: none; font-size: 24px; color: inherit; }
+@media(max-width:760px) {
+  .bag { right: 16px; top: 12px; }
+  .shop-fab { right: 16px; top: 12px; height: 42px; padding: 0 16px; font-size: 13px; }
+  .shop-fab:has(~ .bag) { right: 70px; }
+}
+
+:root {
+  --navy: #234C61;
+  --deep-blue: #2C5D75;
+  --slate: #43697D;
+  --steel: #7F9FB5;
+  --aqua: #75AEBF;
+  --mist: #BDCFE7;
+}
+
+/* Keep the original transparent logo file and account for its artboard margins. */
+main .hy-logo { aspect-ratio: 478 / 167; filter: drop-shadow(0 1px 5px #ffffff99); }
+main .hy-logo img { position: absolute; width: 172.18%; left: -38.91%; top: -25.75%; }
+main .hy-note {
+  background: linear-gradient(120deg, #234c61e6, #2c5d75bd);
+  border-color: #bdcfe780;
+  padding: clamp(18px, 2vw, 26px);
+}
+main .hy-note h2 { font-size: clamp(19px, 1.85vw, 23px); text-wrap: balance; }
+main .hy-shade i:nth-child(5) {
+  background: linear-gradient(to right, transparent, #234c61de 38%, var(--navy));
+}
+main .hy-veil { background: radial-gradient(ellipse, #234c61e6, #43697d66); }
+main .hy-copy button { box-shadow: 0 10px 24px #234c6166; font-weight: 700; }
+main .hy-copy button:hover { background: white; }
+main .hy-copy .hy-price { color: var(--mist); }
+dialog { border-left: 1px solid var(--steel); background: linear-gradient(165deg, white 40%,var(--mist)); }
+dialog button { color: var(--deep-blue); }
+dialog button:hover { color: var(--aqua); }
+@media (max-width:760px),(max-width:1100px) and (max-aspect-ratio:10/11) {
+  main .hy-shade i:nth-child(5) { background: linear-gradient(transparent, #234c61ed 25%, var(--navy)); }
+  main .hy-copy .hy-buyrow { margin-top: 12px; }
+  main .hy-copy .hy-buyrow button { margin-top: 16px; }
+  main .hy-headline { font-size: clamp(32px, 5.5vh, 48px); }
+  main .hy-finale { font-size: clamp(40px, 13vw, 72px); }
+}
+
+.bag-item { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--mist); padding: 14px 0; font-size: 14px; line-height: 1.5; }
+.bag-item img { object-fit: contain; }
+.bag-item button { width: 40px; height: 40px; vertical-align: middle; }
